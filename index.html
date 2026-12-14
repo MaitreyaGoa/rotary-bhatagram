@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Rotary Club of Bhatagram | Bicholim, Goa | District 3170</title>
-<meta name="description" content="Rotary Club of Bhatagram, Bicholim taluka, Goa. Rotary International District 3170. Our story, board, calendar of meetings and events, projects and Rotary news.">
+<meta name="description" content="Rotary Club of Bhatagram, Bicholim taluka, Goa. Rotary International District 3170. Our board, calendar of meetings and events, projects and Rotary news.">
 <meta name="theme-color" content="#0A2350">
 <script>try{var t=localStorage.getItem("rcb_theme");document.documentElement.dataset.theme=(t==="classic"||t==="goa")?t:"modern"}catch(e){document.documentElement.dataset.theme="modern"}</script>
 <meta property="og:title" content="Rotary Club of Bhatagram">
@@ -134,9 +134,9 @@ main{padding-bottom:20px}
 @keyframes rise{from{opacity:0;transform:translateY(20px)}}
 
 /* ---------- Bento ---------- */
-.bento{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"next next" "story story" "meet board" "lead lead" "news news" "proj proj"}
+.bento{display:grid;gap:14px;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-areas:"next next" "meet board" "lead lead" "news news" "proj proj"}
 @media (min-width:1020px){.bento{gap:16px;grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-rows:minmax(190px,auto);
-  grid-template-areas:"next next story story" "next next meet board" "lead lead news news" "proj proj news news"}}
+  grid-template-areas:"next next meet board" "next next lead lead" "news news proj proj"}}
 .tile{padding:clamp(20px,2.4vw,28px);display:flex;flex-direction:column;gap:10px;text-decoration:none;color:inherit;min-width:0}
 .lbl{font-size:.84rem;font-weight:700;color:var(--accent);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .lbl svg{width:17px;height:17px;flex:none}
@@ -537,7 +537,7 @@ footer .tileband{margin:0 0 34px}
     <div class="bar glass feat">
       <a class="brand" href="#home" aria-label="Rotary Club of Bhatagram, home"><img class="mark" src="assets/logo-192.webp" alt="Rotary Club of Bhatagram logo" width="56" height="56"><span class="wm"><b>Rotary Club</b><span>of Bhatagram</span></span></a>
       <nav class="tabs" aria-label="Sections">
-        <a href="#home">Home</a><a href="#story">Why Bhatagram</a><a href="#board">Board</a><a href="#calendar">Calendar</a><a href="#projects">Projects</a><a href="#news">News</a>
+        <a href="#home">Home</a><a href="#board">Board</a><a href="#calendar">Calendar</a><a href="#projects">Projects</a><a href="#news">News</a>
       </nav>
       <button class="theme-btn" popovertarget="tmenu" aria-label="Change website design"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-2.2a2 2 0 0 0-1.4 3.4c.5.6.6 1.3.2 1.9-.6.7-1.6.7-2.6.7z"/><circle cx="7.5" cy="10.5" r="1.3" fill="currentColor"/><circle cx="12" cy="7" r="1.3" fill="currentColor"/><circle cx="16.5" cy="10.5" r="1.3" fill="currentColor"/></svg><span>Design</span></button>
       <a class="btn b-gold b-sm cta" href="#projects/suggest" aria-label="Suggest a project"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z"/></svg><span>Suggest a project</span></a>
@@ -572,11 +572,6 @@ footer .tileband{margin:0 0 34px}
       <div class="tileband" aria-hidden="true"></div>
       <div class="bento">
         <article class="tile glass feat t-next" id="tNext"></article>
-        <a class="tile glass link t-story" href="#story">
-          <span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Our story</span>
-          <h3>Why Bhatagram?</h3><p id="tStoryLead"></p>
-          <span class="more">Read our story <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
-        </a>
         <a class="tile glass link t-meet" href="#calendar" id="tMeet"></a>
         <a class="tile glass link t-board" href="#board" id="tBoard"></a>
         <a class="tile glass link t-lead" href="#board" id="tLead"></a>
@@ -585,19 +580,6 @@ footer .tileband{margin:0 0 34px}
           <div class="txt"><span class="lbl"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>Projects</span>
             <h3 style="margin-top:8px">Seen something Bicholim needs?</h3><p style="margin-top:6px">A streetlight out near a school, a family that needs support, a clean-up drive. Our projects start with what people notice.</p></div>
           <div class="row"><a class="btn b-gold" href="#projects/suggest">Suggest a project</a><a class="btn b-glass" href="#projects">Projects done</a></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========== WHY BHATAGRAM ========== -->
-  <section class="view" data-view="story" hidden>
-    <div class="wrap">
-      <div class="vh"><span class="kick"><i></i>Our story</span><h2>Why Bhatagram?</h2></div>
-      <div class="story">
-        <div class="glass feat s1"><img src="assets/logo-192.webp" alt="" width="104" height="104" style="width:104px;height:104px;border-radius:50%;filter:drop-shadow(0 14px 22px rgba(0,0,0,.4))"><p class="nm">Rotary Club<small>of Bhatagram</small></p><p id="storyLead"></p></div>
-        <div class="glass s2"><div id="storyText"></div>
-          <div class="facts"><div><b>3170</b><span>Rotary district</span></div><div><b>Bicholim</b><span>Our taluka</span></div><div><b>2026–27</b><span>Our first Rotary year</span></div></div>
         </div>
       </div>
     </div>
@@ -699,7 +681,7 @@ footer .tileband{margin:0 0 34px}
         <p id="fMeet" style="margin-top:4px"></p>
         <div class="ri" data-optional hidden><img src="assets/rotary-international.png" alt="Rotary International" onload="this.parentNode.hidden=false" onerror="this.parentNode.remove()"><span>A member club of Rotary International</span></div>
       </div>
-      <div><h4>Explore</h4><a href="#story">Why Bhatagram</a><a href="#board">Board</a><a href="#calendar">Calendar</a><a href="#projects">Projects</a><a href="#news">News</a></div>
+      <div><h4>Explore</h4><a href="#board">Board</a><a href="#calendar">Calendar</a><a href="#projects">Projects</a><a href="#news">News</a></div>
       <div><h4>Get in touch</h4><div id="fContact"><a href="#projects/suggest">Suggest a project</a></div>
         <h4 style="margin-top:16px">Rotary</h4><a href="https://www.rotary.org" target="_blank" rel="noopener">Rotary International</a><a href="https://my.rotary.org" target="_blank" rel="noopener">My Rotary</a></div>
     </div>
@@ -709,7 +691,6 @@ footer .tileband{margin:0 0 34px}
 
 <nav class="dock glass" aria-label="Sections">
   <a href="#home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-8 9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</a>
-  <a href="#story"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>Story</a>
   <a href="#board"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="4"/><path d="M2 21v-1a6 6 0 0 1 12 0v1M16 4a4 4 0 0 1 0 8M22 21v-1a6 6 0 0 0-4-5.6"/></svg>Board</a>
   <a href="#calendar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M8 2v4M16 2v4M3 10h18"/></svg>Calendar</a>
   <a href="#projects"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8z"/></svg>Projects</a>
@@ -763,8 +744,8 @@ function ics(o){const d=o.date.replace(/-/g,""),[h,m]=(o.time||"19:00").split(":
 let S={},E=[],M=[],L=[],N=[],P=[],ALLEV=[],KEY=null,WD=3;
 const AREAS={peace:"Promoting peace",disease:"Fighting disease",water:"Water, sanitation and hygiene",mothers:"Mothers and children",education:"Education and literacy",economy:"Local economies",environment:"Protecting the environment"};
 
-/* ---------- tabs: #home #story #board #calendar #projects[/suggest] #news ---------- */
-const VIEWS=["home","story","board","calendar","projects","news"],TITLES={story:"Why Bhatagram",board:"Board",calendar:"Calendar",projects:"Projects",news:"News"};
+/* ---------- tabs: #home #board #calendar #projects[/suggest] #news ---------- */
+const VIEWS=["home","board","calendar","projects","news"],TITLES={board:"Board",calendar:"Calendar",projects:"Projects",news:"News"};
 function route(){
   const [v,sub]=(location.hash.replace(/^#\/?/,"")||"home").split("/"),view=VIEWS.includes(v)?v:"home";
   const apply=()=>{
@@ -793,7 +774,6 @@ function nextBlock(home){
 }
 function renderHome(){
   $("#intro").textContent=S.intro||R.seed.settings.intro;
-  $("#tStoryLead").textContent=S.storyLead||R.seed.settings.storyLead;
   $("#tNext").innerHTML=nextBlock(true);
   $("#tMeet").innerHTML=`<span class="lbl">${I.clock}Weekly meeting</span><p class="big-day">${esc((S.meetingDay||"Every Wednesday"))}</p><p>${t12(S.meetingTime||"19:00")}${S.meetingEnd?" to "+t12(S.meetingEnd):""}<br>${esc(S.meetingVenue||"Bicholim, Goa")}</p><span class="more">Calendar ${ARROW}</span>`;
   const named=M.filter(m=>(m.group||"officers")!=="founders"&&(m.name||"").trim()),pres=M.find(m=>/^president$/i.test(m.role||""));
@@ -910,7 +890,7 @@ async function load(){
   if(wa)fc+=`<a href="https://wa.me/${esc(wa.replace(/\D/g,""))}" target="_blank" rel="noopener">WhatsApp</a>`;
   if(S.instagram)fc+=`<a href="${esc(S.instagram)}" target="_blank" rel="noopener">Instagram</a>`;if(S.facebook)fc+=`<a href="${esc(S.facebook)}" target="_blank" rel="noopener">Facebook</a>`;
   if(fc)$("#fContact").insertAdjacentHTML("afterbegin",fc);
-  renderHome();renderStory();renderBoard();renderCalendar();renderProjects();renderNews();tick();
+  renderHome();renderBoard();renderCalendar();renderProjects();renderNews();tick();
 }
 /* ---------- design switcher ---------- */
 const THEME_COLORS={modern:"#0A2350",classic:"#17458F",goa:"#0A8FB0"};
