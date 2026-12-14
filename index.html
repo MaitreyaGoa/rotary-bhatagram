@@ -220,6 +220,21 @@ main{padding-bottom:20px}
 .fm{display:inline-flex;align-items:center;gap:10px;padding:8px 16px 8px 8px;border-radius:999px;font-weight:600;font-size:.98rem}
 .fm i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:.78rem;font-weight:800;color:var(--deep);background:var(--gold-2)}
 .note{padding:22px 24px;color:var(--text-2)}
+.theme-pill{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:14px 0 4px;padding:8px 16px;border-radius:999px;font-weight:800;font-style:italic;letter-spacing:.03em;text-transform:uppercase;font-size:.9rem;color:var(--head);background:rgba(247,168,27,.16);box-shadow:inset 0 0 0 1px rgba(247,168,27,.45)}
+.theme-pill small{font-style:normal;font-weight:600;letter-spacing:0;text-transform:none;font-size:.8rem;color:var(--text-2)}
+.bgrid{display:grid;gap:16px;grid-template-columns:repeat(auto-fill,minmax(min(100%,200px),1fr))}
+.bgrid.top{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-bottom:16px}
+.pcard{border-radius:24px;overflow:hidden;display:flex;flex-direction:column}
+.pcard .p3{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:linear-gradient(140deg,var(--royal-2),var(--navy))}
+.pcard .ini{display:grid;place-items:center;width:100%;aspect-ratio:3/4;font-size:clamp(2.2rem,6vw,3.2rem);font-weight:800;color:var(--head);background:linear-gradient(140deg,var(--royal-2),var(--navy))}
+.pcard .tx{padding:14px 16px 18px}
+.pcard .rl{display:block;font-size:.76rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
+.pcard b{display:block;font-size:1.06rem;line-height:1.25;margin:4px 0 4px}
+.pcard p{font-size:.86rem;color:var(--text-2);line-height:1.4}
+.bgrid.top .pcard b{font-size:1.25rem}
+.faces img{width:42px;height:42px;border-radius:50%;object-fit:cover;object-position:center 20%;box-shadow:0 0 0 3px #123a7c;margin-left:-6px}
+.faces img:first-child{margin-left:0}
+@media (max-width:600px){.bgrid,.bgrid.top{grid-template-columns:1fr 1fr;gap:10px}.pcard{border-radius:18px}.pcard .tx{padding:10px 12px 14px}.pcard b,.bgrid.top .pcard b{font-size:.98rem}.pcard p{font-size:.8rem}.pcard .rl{font-size:.68rem}}
 
 /* ---------- Calendar ---------- */
 .cal-grid{display:grid;gap:16px}
@@ -546,6 +561,7 @@ footer .tileband{margin:0 0 34px}
         <div>
         <span class="kick"><i></i>Rotary International District 3170, Goa</span>
         <h1 aria-label="Rotary Club of Bhatagram"><span class="rc">Rotary Club</span><span class="of">of Bhatagram</span></h1>
+        <p class="theme-pill" id="themePill">Create Lasting Impact<small>Rotary International theme 2026–27</small></p>
         <p class="lead" id="intro"></p>
         <div class="acts">
           <a class="btn b-gold" href="#projects/suggest">Suggest a project</a>
@@ -590,12 +606,12 @@ footer .tileband{margin:0 0 34px}
   <!-- ========== BOARD ========== -->
   <section class="view" data-view="board" hidden>
     <div class="wrap">
-      <div class="vh"><span class="kick"><i></i>Leadership 2026–27</span><h2>Board and members</h2><p>The Rotary leaders we serve under this year, our club's board, and the members who founded it.</p></div>
+      <div class="vh"><span class="kick"><i></i>Leadership 2026–27</span><h2>Board and charter members</h2><p>The Rotary leaders we serve under this year, our Board of Directors 2026–27, and the members who chartered our club.</p></div>
       <h3 class="sub">Rotary leadership</h3>
       <div class="leaders" id="leaders"></div>
-      <h3 class="sub">Board of Directors</h3>
+      <h3 class="sub">Board of Directors 2026–27</h3>
       <div id="boardGroups"></div>
-      <h3 class="sub">Founding members</h3>
+      <h3 class="sub">Charter members</h3>
       <div id="founders"></div>
     </div>
   </section>
@@ -705,6 +721,7 @@ footer .tileband{margin:0 0 34px}
 
 <script src="js/config.js"></script>
 <script src="js/data.js"></script>
+<script src="js/club.js"></script>
 <script>
 (function(){
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
@@ -780,7 +797,10 @@ function renderHome(){
   $("#tNext").innerHTML=nextBlock(true);
   $("#tMeet").innerHTML=`<span class="lbl">${I.clock}Weekly meeting</span><p class="big-day">${esc((S.meetingDay||"Every Wednesday"))}</p><p>${t12(S.meetingTime||"19:00")}${S.meetingEnd?" to "+t12(S.meetingEnd):""}<br>${esc(S.meetingVenue||"Bicholim, Goa")}</p><span class="more">Calendar ${ARROW}</span>`;
   const named=M.filter(m=>(m.group||"officers")!=="founders"&&(m.name||"").trim()),pres=M.find(m=>/^president$/i.test(m.role||""));
-  $("#tBoard").innerHTML=`<span class="lbl">${I.people}Board 2026–27</span><div class="faces">${named.slice(0,4).map(m=>`<i>${esc(ini(m.name))}</i>`).join("")}</div>${pres&&pres.name?`<p><b style="color:var(--head)">${esc(pres.name)}</b><br>President</p>`:"<p>Meet our board</p>"}<span class="more">Board ${ARROW}</span>`;
+  const CLB=window.RC_CLUB;
+  if(CLB&&CLB.board){const ph=new Set(CLB.photos||[]),fb=CLB.board.filter(m=>ph.has(m.id)).slice(0,5);
+    $("#tBoard").innerHTML=`<span class="lbl">${I.people}Board 2026–27</span><div class="faces">${fb.map(m=>`<img src="assets/members/${esc(m.id)}.jpg" alt="">`).join("")}</div><p><b style="color:var(--head)">${esc(CLB.board[0].name)}</b><br>President</p><span class="more">Board and members ${ARROW}</span>`;}
+  else $("#tBoard").innerHTML=`<span class="lbl">${I.people}Board 2026–27</span><div class="faces">${named.slice(0,4).map(m=>`<i>${esc(ini(m.name))}</i>`).join("")}</div>${pres&&pres.name?`<p><b style="color:var(--head)">${esc(pres.name)}</b><br>President</p>`:"<p>Meet our board</p>"}<span class="more">Board ${ARROW}</span>`;
   $("#tLead").innerHTML=`<span class="lbl">${I.star}Rotary leadership 2026–27</span><div class="mini-leaders">${L.slice(0,2).map(l=>`<div class="ml">${l.photo?`<img src="${esc(R.img(l.photo,200))}" alt="">`:`<span class="ph"></span>`}<div><b>${esc(l.name)}</b><span>${esc(l.role)}</span></div></div>`).join("")}</div><span class="more">Board and members ${ARROW}</span>`;
   $("#tNews").innerHTML=`<span class="lbl">${I.news}Rotary news</span><div class="nlist">${N.slice(0,3).map(n=>`<a class="nl" href="${n.url?esc(n.url):"#news"}"${n.url?' target="_blank" rel="noopener"':""}><small>${n.kind==="club"?"Club news":"Rotary International"}, ${monthYear(n.date)}</small><b>${esc(n.title)}</b><p>${esc(n.summary||"")}</p></a>`).join("")||"<p>News will appear here.</p>"}</div><a class="more" href="#news">All news ${ARROW}</a>`;
 }
@@ -790,6 +810,14 @@ function renderStory(){
 }
 function renderBoard(){
   $("#leaders").innerHTML=L.map(l=>`<article class="glass feat leader"><div class="pic">${l.photo?`<img src="${esc(R.img(l.photo,400))}" alt="${esc(l.name)}">`:`<span class="ph"></span>`}</div><b>${esc(l.name)}</b><span>${esc(l.role)}</span></article>`).join("");
+  const CL=window.RC_CLUB;
+  if(CL&&CL.board){
+    const ph=new Set(CL.photos||[]),pic=m=>ph.has(m.id)?`<img class="p3" src="assets/members/${esc(m.id)}.jpg" alt="${esc(m.name)}" loading="lazy">`:`<span class="ini">${esc(ini(m.name))}</span>`;
+    const pc=(m,role)=>`<article class="glass pcard">${pic(m)}<div class="tx"><span class="rl">${esc(role)}</span><b>${esc(m.name)}</b>${m.work?`<p>${esc(m.work)}</p>`:""}</div></article>`;
+    $("#boardGroups").innerHTML=`<div class="bgrid top">${CL.board.slice(0,3).map(m=>pc(m,m.role)).join("")}</div><div class="bgrid">${CL.board.slice(3).map(m=>pc(m,m.role)).join("")}</div>`;
+    $("#founders").innerHTML=`<div class="bgrid">${CL.members.map(m=>pc(m,"Member")).join("")}</div>`;
+    return;
+  }
   const card=m=>{const open=!(m.name||"").trim();return `<div class="role glass${open?" open":""}"><div class="av">${open?"?":m.photo?`<img src="${esc(R.img(m.photo,240))}" alt="">`:esc(ini(m.name))}</div><div><span class="rl">${esc(m.role||"")}</span><b>${open?"To be announced":esc(m.name)}</b>${m.duty?`<p>${esc(m.duty)}</p>`:""}</div></div>`;};
   const grp=(k,t)=>{const x=M.filter(m=>(m.group||"officers")===k);return x.length?`<p class="gname">${t}</p><div class="roles">${x.map(card).join("")}</div>`:"";};
   $("#boardGroups").innerHTML=grp("officers","Office bearers")+grp("chairs","Committee chairs");
@@ -867,6 +895,9 @@ async function load(){
   try{[S,P,E,M,L,N]=await Promise.all([R.getSettings(),R.list("projects",{by:"date",dir:"desc"}),R.list("events",{by:"date",dir:"asc"}),R.list("members",{by:"order",dir:"asc"}),R.list("leaders",{by:"order",dir:"asc"}),R.list("news",{by:"date",dir:"desc"})]);}
   catch(e){console.error("Load failed",e);if(!S||!S.intro)S=R.seed.settings;}
   S=S||{};({E,M,L,N}=R.withSeed(S,E,M,L,N));
+  const CLE=(window.RC_CLUB&&window.RC_CLUB.events)||[];
+  if(CLE.length){const drop=new Set(CLE.flatMap(e=>(e.replaces||[]).map(t=>t.toLowerCase())));
+    E=E.filter(e=>!drop.has((e.title||"").toLowerCase())).concat(CLE.map(e=>Object.assign({},e))).sort((a,b)=>a.date<b.date?-1:a.date>b.date?1:0);}
   WD=S.meetingWeekday==null?3:+S.meetingWeekday;
   const t=istToday(),tISO=isoD(t),up=E.filter(e=>e.date>=tISO),weekly=[];let d=new Date(t);
   while(weekly.length<6){const iso=isoD(d);if(d.getUTCDay()===WD&&!up.some(e=>e.date===iso))weekly.push(evOn(iso)[0]);d=new Date(d.getTime()+864e5);}

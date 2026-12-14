@@ -8,6 +8,8 @@ index.html        the public website (tabs: Home, Why Bhatagram, Board, Calendar
 admin.html        admin panel (rcbhatagram.com/admin.html)
 js/config.js      Firebase + Cloudinary keys
 js/data.js        data layer + starter content (story, board, Rotary leaders, news, installation event)
+js/club.js        Board 2026–27, charter members and the charter ceremony shown on the site (edit here)
+assets/members/   member portraits, one <id>.jpg each (3:4)
 firestore.rules   security rules: paste into Firebase and Publish after every change to this file
 assets/           club logo (logo-*.png/.webp), RI President and District Governor photos.
                   Add the official Rotary International logo as assets/rotary-international.png and it appears in the footer automatically.
